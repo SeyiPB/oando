@@ -3,567 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apply — Owners &amp; Operators | ETA Community Application</title>
-  <meta name="description" content="Apply to Owners &amp; Operators, a practical ETA community for acquisition entrepreneurs, operators, and capital partners learning through real deals and operator-quality judgment." />
+  <title>Apply | OandO Lab 2027 Cohort</title>
+  <meta name="description" content="Apply to the OandO Lab 2027 Cohort for first-time business buyers. The 12-month program begins January 13, 2027." />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.oando.cc/apply" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Apply — Owners &amp; Operators | ETA Community Application" />
-  <meta property="og:description" content="Become a member of Owners &amp; Operators and share your track, stage, and ownership goals." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Apply — Owners &amp; Operators | ETA Community Application" />
-  <meta name="twitter:description" content="Become a member of a serious ETA community built for searchers, operators, and investors." />
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Owners & Operators Application",
-      "description": "Application page for Owners & Operators ETA community membership.",
-      "about": "ETA applications, acquisition entrepreneur community, small business ownership"
-    }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta property="og:url" content="https://www.oando.cc/apply" />
+  <meta property="og:title" content="Apply | OandO Lab 2027 Cohort" />
+  <meta property="og:description" content="Apply for one of 15 paid seats in the 2027 Cohort." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Apply | OandO Lab 2027 Cohort" />
+  <meta name="twitter:description" content="A 12-month working cohort for first-time business buyers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f5f7f5;
-      --surface: #ffffff;
-      --panel: #eef3ef;
-      --ink: #0f1720;
-      --muted: #50606e;
-      --line: #d8e1db;
-      --green: #0f7a62;
-      --green-dark: #0b5d4b;
-      --navy: #12212f;
-      --max: 860px;
-      --shadow: 0 14px 32px rgba(18,33,47,.06);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
-      color: var(--ink);
-      background: var(--bg);
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(var(--max), calc(100% - 28px)); margin: 0 auto; }
-    .topbar {
-      border-bottom: 1px solid var(--line);
-      background: rgba(245,247,245,.94);
-      backdrop-filter: blur(12px);
-    }
-    .nav {
-      min-height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      display: inline-flex;
-      gap: 10px;
-      align-items: center;
-      font-weight: 600;
-      font-size: 18px;
-      letter-spacing: -.02em;
-    }
-    .brand-mark {
-      width: 18px;
-      height: 18px;
-      background: linear-gradient(135deg, var(--green), #19a07f);
-      clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 70%, 70% 100%, 0 100%);
-    }
-    .back-link { color: var(--muted); font-size: 13px; }
-    main { padding: 40px 0 60px; }
-    .eyebrow {
-      display: inline-block;
-      padding: 7px 12px;
-      background: #dcefe8;
-      color: var(--green-dark);
-      border: 1px solid rgba(15,122,98,.15);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    h1 {
-      margin: 16px 0 12px;
-      font-size: clamp(36px, 7vw, 60px);
-      line-height: 1.02;
-      letter-spacing: -.04em;
-      font-weight: 300;
-      color: var(--navy);
-    }
-    .intro {
-      max-width: 720px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.55;
-      margin-bottom: 24px;
-    }
-    .shell {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: 1.1fr .9fr;
-      align-items: start;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      padding: 24px;
-    }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 20px;
-    }
-    h2, h3 {
-      margin: 0 0 10px;
-      color: var(--navy);
-      letter-spacing: -.03em;
-      line-height: 1.08;
-    }
-    h2 { font-size: 28px; font-weight: 400; }
-    h3 { font-size: 20px; font-weight: 400; }
-    p, li { color: var(--muted); line-height: 1.55; }
-    .field-grid {
-      display: grid;
-      gap: 12px;
-      grid-template-columns: 1fr 1fr;
-    }
-    .field, .field-full { display: grid; gap: 6px; margin-bottom: 12px; }
-    .field-full { grid-column: 1 / -1; }
-    label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--navy);
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font: inherit;
-      color: var(--ink);
-      border-radius: 6px;
-    }
-    textarea { min-height: 130px; resize: vertical; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0 16px;
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      border-radius: 6px;
-    }
-    .btn-primary { background: var(--green); color: #fff; }
-    .stack { display: grid; gap: 12px; }
-    ul { margin: 0; padding-left: 18px; }
-    .small { font-size: 12px; }
-    .status { margin-top: 12px; min-height: 22px; font-size: 13px; }
-    .status.ok { color: var(--green-dark); }
-    .status.error { color: #9f1d1d; }
-
-    /* Business interest checkboxes */
-    .interests-grid {
-      display: grid;
-      gap: 8px 16px;
-      grid-template-columns: 1fr 1fr;
-      margin-bottom: 12px;
-    }
-    .interest-item {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .interest-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--green);
-      margin: 0;
-      cursor: pointer;
-    }
-    .interest-item label {
-      font-size: 13px;
-      font-weight: 400;
-      text-transform: none;
-      letter-spacing: 0;
-      cursor: pointer;
-    }
-
-    .consent-stack {
-      display: grid;
-      gap: 12px;
-      margin: 4px 0 16px;
-    }
-    .consent-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fbfdfb;
-    }
-    .consent-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 auto;
-      margin-top: 2px;
-      accent-color: var(--green);
-      cursor: pointer;
-    }
-    .consent-item label {
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.45;
-      text-transform: none;
-      letter-spacing: 0;
-      cursor: pointer;
-    }
-    .inline-link {
-      border: 0;
-      padding: 0;
-      background: transparent;
-      color: var(--green-dark);
-      font: inherit;
-      font-weight: 600;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(15, 23, 32, .58);
-    }
-    .modal-overlay.is-open { display: flex; }
-    .modal {
-      width: min(720px, 100%);
-      max-height: min(760px, 92vh);
-      overflow: auto;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      box-shadow: 0 28px 80px rgba(15, 23, 32, .24);
-      padding: 24px;
-    }
-    .modal-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 10px;
-    }
-    .modal-close {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 999px;
-      width: 34px;
-      height: 34px;
-      cursor: pointer;
-      font-size: 20px;
-      line-height: 1;
-    }
-    .terms-list { margin: 12px 0 18px; padding-left: 18px; }
-    .honeypot { display: none !important; }
-    @media (max-width: 820px) {
-      .shell, .field-grid, .interests-grid { grid-template-columns: 1fr; }
-    }
+    :root{--bg:#f5f7f5;--surface:#fff;--panel:#eaf1ed;--ink:#101923;--navy:#12212f;--muted:#53616d;--line:#d6dfd9;--green:#0f7a62;--green-dark:#095745;--mint:#dcefe8;--red:#a12b2b;--max:1040px;--shadow:0 18px 50px rgba(18,33,47,.08)}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.container{width:min(var(--max),calc(100% - 36px));margin:auto}.topbar{border-bottom:1px solid var(--line);background:rgba(245,247,245,.95)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:18px;font-weight:600;letter-spacing:-.02em}.brand-mark{width:18px;height:18px;background:linear-gradient(135deg,var(--green),#22a181);clip-path:polygon(0 0,100% 0,100% 70%,70% 70%,70% 100%,0 100%)}.back{color:var(--muted);font-size:13px}.back:hover{color:var(--green-dark)}
+    .intro{padding:56px 0 34px}.eyebrow{display:inline-flex;padding:7px 11px;border:1px solid rgba(15,122,98,.18);background:var(--mint);color:var(--green-dark);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}h1{max-width:820px;margin:18px 0 15px;color:var(--navy);font-size:clamp(42px,6vw,66px);font-weight:300;line-height:1.02;letter-spacing:-.052em}h1 em{color:var(--green-dark);font-family:"IBM Plex Serif",Georgia,serif;font-weight:400}.intro-copy{max-width:750px;margin:0;color:var(--muted);font-size:18px;line-height:1.6}.quick-facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.quick-facts span{padding:8px 11px;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:12px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:22px;align-items:start;padding-bottom:72px}.form-card,.side-card{border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}.form-head{padding:26px 28px;border-bottom:1px solid var(--line)}.form-head h2{margin:0 0 7px;color:var(--navy);font-size:27px;font-weight:400;letter-spacing:-.03em}.form-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.form-body{padding:28px}.section-title{grid-column:1/-1;margin:14px 0 3px;padding-top:18px;border-top:1px solid var(--line);color:var(--green-dark);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}.section-title:first-child{margin-top:0;padding-top:0;border:0}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:7px}.full{grid-column:1/-1}label,.label{color:var(--navy);font-size:12px;font-weight:600}.help{color:var(--muted);font-size:11px;line-height:1.45}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #bdc9c2;border-radius:5px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:145px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid rgba(15,122,98,.15);border-color:var(--green)}.checkbox-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}.check{display:flex;align-items:flex-start;gap:9px}.check input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--green);flex:0 0 auto}.check label{font-weight:400;line-height:1.45}.consents{display:grid;gap:12px;margin-top:4px;padding:17px;border:1px solid var(--line);background:var(--panel)}.terms-button{padding:0;border:0;background:transparent;color:var(--green-dark);font:inherit;font-size:12px;font-weight:600;text-decoration:underline;cursor:pointer}.submit-row{display:flex;align-items:center;gap:14px;margin-top:20px}.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;border:1px solid transparent;border-radius:5px;background:var(--green);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}.btn:hover{background:var(--green-dark)}.btn:disabled{cursor:wait;opacity:.65}.status{min-height:22px;margin-top:13px;font-size:13px;line-height:1.5}.status.ok{color:var(--green-dark)}.status.error{color:var(--red)}.honeypot{display:none!important}
+    .side{display:grid;gap:14px;position:sticky;top:18px}.side-card{padding:23px;box-shadow:none}.side-card.accent{color:#fff;background:var(--navy);border-color:var(--navy)}.side-card h2,.side-card h3{margin:0 0 12px;color:var(--navy);font-weight:400;letter-spacing:-.03em}.side-card h2{font-size:27px}.side-card h3{font-size:20px}.side-card p,.side-card li{color:var(--muted);font-size:14px;line-height:1.58}.side-card ul{margin:0;padding-left:18px}.side-card li+li{margin-top:8px}.side-card.accent h2,.side-card.accent strong{color:#fff}.side-card.accent p,.side-card.accent li{color:rgba(255,255,255,.74)}.price{display:block;margin:14px 0 4px;font-size:36px;font-weight:300;letter-spacing:-.04em}.small{font-size:12px!important}.footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:24px}.footer p{max-width:720px;margin:0;line-height:1.55}
+    dialog{width:min(680px,calc(100% - 30px));max-height:82vh;padding:0;border:0;border-radius:7px;box-shadow:0 30px 90px rgba(0,0,0,.28)}dialog::backdrop{background:rgba(10,20,28,.65)}.dialog-head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;color:var(--navy);font-size:24px;font-weight:400}.dialog-close{border:0;background:var(--panel);width:35px;height:35px;border-radius:50%;cursor:pointer}.dialog-body{padding:22px;max-height:65vh;overflow:auto}.dialog-body h3{margin:20px 0 7px;color:var(--navy);font-size:17px}.dialog-body h3:first-child{margin-top:0}.dialog-body p{color:var(--muted);font-size:14px;line-height:1.6}
+    @media(max-width:830px){.layout{grid-template-columns:1fr}.side{position:static}.side-card.accent{order:-1}}@media(max-width:600px){.container{width:min(100% - 26px,var(--max))}.intro{padding-top:42px}.field-grid,.checkbox-grid{grid-template-columns:1fr}.full,.section-title{grid-column:auto}.form-body,.form-head{padding:21px}.submit-row,.footer-inner{align-items:flex-start;flex-direction:column}.btn{width:100%}.back{font-size:0}.back:after{content:"Back";font-size:13px}}:focus-visible{outline:3px solid rgba(217,164,65,.7);outline-offset:3px}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="/index.html"><span class="brand-mark"></span>Owners &amp; Operators</a>
-      <a class="back-link" href="/index.html">Back to overview</a>
-    </div>
-  </header>
-  <main>
-    <div class="container">
-      <div class="eyebrow">Become a Member</div>
-      <h1>Apply to Owners &amp; Operators.</h1>
-      <p class="intro">Choose the track that best matches your current intent. Tell us whether you want to learn, operate, or invest, and share enough context for us to review fit for membership.</p>
-      <div class="shell">
-        <section class="card">
-          <h2>Application form</h2>
-          <form id="apply-form" autocomplete="off">
-            <!-- honeypot spam protection -->
-            <div class="honeypot" aria-hidden="true">
-              <input type="text" name="website" tabindex="-1" autocomplete="off" />
-            </div>
+<header class="topbar"><div class="container nav"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Owners &amp; Operators</a><a class="back" href="/">Back to Program Overview</a></div></header>
+<main>
+  <section class="intro"><div class="container"><div class="eyebrow">2027 Cohort application</div><h1>Tell us about the business you want to <em>own.</em></h1><p class="intro-copy">You do not need a target business yet. We use this application to understand your background, readiness, and whether the 12-month cohort is the right next step.</p><div class="quick-facts"><span>Starts January 13, 2027</span><span>15 paid seats</span><span>5–8 hours a week</span><span>Application + fit call</span></div></div></section>
 
-            <div class="field-grid">
-              <div class="field">
-                <label for="name">Full name</label>
-                <input id="name" name="name" type="text" required autocomplete="name" />
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" required autocomplete="email" />
-              </div>
-              <div class="field">
-                <label for="phone">Phone number</label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" />
-              </div>
-              <div class="field">
-                <label for="gender">Gender</label>
-                <select id="gender" name="gender">
-                  <option value="">Select gender</option>
-                  <option>Male</option>
-                  <option>Female</option>
-                  <option>Non-binary</option>
-                  <option>Prefer not to say</option>
-                </select>
-              </div>
-              <div class="field-full">
-                <label for="track">Track</label>
-                <select id="track" name="track" required>
-                  <option value="">Select a track</option>
-                  <option>Learn</option>
-                  <option>Operate</option>
-                  <option>Invest</option>
-                </select>
-              </div>
-              <div class="field-full">
-                <label for="stage">What stage are you in right now?</label>
-                <select id="stage" name="stage" required>
-                  <option value="">Select your stage</option>
-                  <option>Exploring ETA</option>
-                  <option>Learning the basics</option>
-                  <option>Actively searching</option>
-                  <option>Under LOI / in diligence</option>
-                  <option>Operating post-close</option>
-                  <option>Investing in operators</option>
-                  <option>Advising / lending / supporting deals</option>
-                </select>
-              </div>
-              <div class="field-full">
-                <label for="state">Where are you located?</label>
-                <select id="state" name="state" required>
-                  <option value="">Select your state</option>
-                  <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
-                  <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
-                  <option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option>
-                  <option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option>
-                  <option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option>
-                  <option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option>
-                  <option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option>
-                  <option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option>
-                  <option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option>
-                  <option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option>
-                  <option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option>
-                  <option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option>
-                  <option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option><option>Outside US</option>
-                </select>
-              </div>
-              <div class="field-full">
-                <label>What kind of business are you interested in?</label>
-                <div class="interests-grid">
-                  <div class="interest-item"><input type="checkbox" id="i-home" name="business_interests" value="Home Services" /><label for="i-home">Home Services</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-health" name="business_interests" value="Healthcare Services" /><label for="i-health">Healthcare Services</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-b2b" name="business_interests" value="B2B Services" /><label for="i-b2b">B2B Services</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-industrial" name="business_interests" value="Industrial / Manufacturing" /><label for="i-industrial">Industrial / Manufacturing</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-logistics" name="business_interests" value="Logistics / Transportation" /><label for="i-logistics">Logistics / Transportation</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-hvac" name="business_interests" value="HVAC / Plumbing / Electrical" /><label for="i-hvac">HVAC / Plumbing / Electrical</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-construction" name="business_interests" value="Construction / Trades" /><label for="i-construction">Construction / Trades</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-automotive" name="business_interests" value="Automotive Services" /><label for="i-automotive">Automotive Services</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-food" name="business_interests" value="Food / Beverage" /><label for="i-food">Food / Beverage</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-consumer" name="business_interests" value="Consumer Services" /><label for="i-consumer">Consumer Services</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-education" name="business_interests" value="Education / Training" /><label for="i-education">Education / Training</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-realestate" name="business_interests" value="Real Estate Services" /><label for="i-realestate">Real Estate Services</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-tech" name="business_interests" value="Software / Tech-enabled Services" /><label for="i-tech">Software / Tech-enabled Services</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-ecommerce" name="business_interests" value="E-commerce" /><label for="i-ecommerce">E-commerce</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-franchise" name="business_interests" value="Franchise" /><label for="i-franchise">Franchise</label></div>
-                  <div class="interest-item"><input type="checkbox" id="i-other" name="business_interests" value="Other" /><label for="i-other">Other</label></div>
-                </div>
-              </div>
-              <div class="field-full">
-                <label for="intent">Why do you want to join?</label>
-                <textarea id="intent" name="intent" required placeholder="Tell us what you want to learn, what you are working on, and what kind of room would be most useful."></textarea>
-              </div>
-              <div class="field-full consent-stack" aria-label="Required agreements">
-                <div class="consent-item">
-                  <input type="checkbox" id="contact-consent" name="contact_consent" value="yes" required />
-                  <label for="contact-consent">I consent to Owners &amp; Operators using my information to contact me about my application, community updates, and related materials.</label>
-                </div>
-                <div class="consent-item">
-                  <input type="checkbox" id="terms-accepted" name="terms_accepted" value="yes" required />
-                  <div>
-                    <label for="terms-accepted">I agree to the Owners &amp; Operators community terms and conditions.</label>
-                    <button type="button" class="inline-link" id="terms-open">Read terms and conditions</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <button class="btn btn-primary" type="submit">Submit Application</button>
-            <div id="form-status" class="status" aria-live="polite"></div>
-          </form>
-        </section>
-        <aside class="stack">
-          <div class="panel">
-            <h3>Track guide</h3>
-            <ul>
-              <li><strong>Learn:</strong> You want a practical path into ETA.</li>
-              <li><strong>Operate:</strong> You are actively searching, acquiring, or running a business.</li>
-              <li><strong>Invest:</strong> You want stronger context around operators and opportunities.</li>
-            </ul>
-          </div>
-          <div class="panel">
-            <h3>What we review</h3>
-            <ul>
-              <li>Fit for the track you selected</li>
-              <li>Clarity of intent</li>
-              <li>Potential contribution to the cohort</li>
-              <li>Alignment with the standard of the room</li>
-            </ul>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </main>
+  <div class="container layout">
+    <section class="form-card" aria-labelledby="application-title">
+      <div class="form-head"><h2 id="application-title">Cohort application</h2><p>Required fields are marked with an asterisk. Most applicants finish in 5–8 minutes.</p></div>
+      <form id="apply-form" class="form-body" autocomplete="on">
+        <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <input type="hidden" name="track" value="2027 Cohort" />
+        <div class="field-grid">
+          <div class="section-title">About you</div>
+          <div class="field"><label for="name">Full name *</label><input id="name" name="name" type="text" required autocomplete="name" maxlength="120" /></div>
+          <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" required autocomplete="email" maxlength="160" /></div>
+          <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+          <div class="field"><label for="location">Location *</label><input id="location" name="location" type="text" required autocomplete="address-level1" maxlength="120" placeholder="City, state or country" /></div>
+          <div class="field full"><label for="background">Current role or professional background</label><input id="background" name="background" type="text" maxlength="240" placeholder="For example: finance manager, operator, founder" /></div>
 
-  <div class="modal-overlay" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-title" aria-hidden="true">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <div class="eyebrow">Community Terms</div>
-          <h2 id="terms-title">Owners &amp; Operators Terms and Conditions</h2>
+          <div class="section-title">Acquisition readiness</div>
+          <div class="field"><label for="stage">Where are you now? *</label><select id="stage" name="stage" required><option value="">Select one</option><option>Exploring business acquisition</option><option>Defining my buy box</option><option>Actively searching</option><option>Reviewing a live opportunity</option><option>Under LOI or in diligence</option></select></div>
+          <div class="field"><label for="capital-readiness">Capital readiness *</label><select id="capital-readiness" name="capital_readiness" required><option value="">Select one</option><option>Still determining what I can afford</option><option>Building savings for a down payment</option><option>Under $50,000 available or committed</option><option>$50,000–$100,000 available or committed</option><option>$100,001–$250,000 available or committed</option><option>More than $250,000 available or committed</option></select></div>
+          <div class="field full"><span class="label">Likely funding sources</span><span class="help">Select all that apply.</span><div class="checkbox-grid">
+            <div class="check"><input id="fund-savings" name="funding_sources" type="checkbox" value="Personal savings" /><label for="fund-savings">Personal savings</label></div>
+            <div class="check"><input id="fund-sba" name="funding_sources" type="checkbox" value="SBA financing" /><label for="fund-sba">SBA financing</label></div>
+            <div class="check"><input id="fund-seller" name="funding_sources" type="checkbox" value="Seller financing" /><label for="fund-seller">Seller financing</label></div>
+            <div class="check"><input id="fund-investors" name="funding_sources" type="checkbox" value="Outside investors or partners" /><label for="fund-investors">Outside investors or partners</label></div>
+            <div class="check"><input id="fund-other" name="funding_sources" type="checkbox" value="Other or not sure" /><label for="fund-other">Other or not sure</label></div>
+          </div></div>
+          <div class="field full"><span class="label">Business interests</span><span class="help">Select any sectors you are considering.</span><div class="checkbox-grid">
+            <div class="check"><input id="sector-home" name="business_interests" type="checkbox" value="Home and field services" /><label for="sector-home">Home and field services</label></div>
+            <div class="check"><input id="sector-b2b" name="business_interests" type="checkbox" value="B2B services" /><label for="sector-b2b">B2B services</label></div>
+            <div class="check"><input id="sector-health" name="business_interests" type="checkbox" value="Healthcare services" /><label for="sector-health">Healthcare services</label></div>
+            <div class="check"><input id="sector-industrial" name="business_interests" type="checkbox" value="Industrial or manufacturing" /><label for="sector-industrial">Industrial or manufacturing</label></div>
+            <div class="check"><input id="sector-food" name="business_interests" type="checkbox" value="Food or distribution" /><label for="sector-food">Food or distribution</label></div>
+            <div class="check"><input id="sector-tech" name="business_interests" type="checkbox" value="Software or tech-enabled services" /><label for="sector-tech">Software or tech-enabled services</label></div>
+            <div class="check"><input id="sector-other" name="business_interests" type="checkbox" value="Other or undecided" /><label for="sector-other">Other or undecided</label></div>
+          </div></div>
+          <div class="field"><label for="time-commitment">Weekly time commitment *</label><select id="time-commitment" name="time_commitment" required><option value="">Select one</option><option>I can commit 5–8 hours a week</option><option>I can commit 10–15 hours when under LOI</option><option>I can commit both</option><option>I am not sure I can meet this commitment</option></select></div>
+          <div class="field"><label for="target-timing">Target acquisition timing</label><select id="target-timing" name="target_timing"><option value="">Select one</option><option>By the end of 2027</option><option>Within 18–24 months</option><option>Still exploring</option></select></div>
+          <div class="field full"><label for="intent">Why do you want to buy a business? *</label><textarea id="intent" name="intent" required maxlength="2500" placeholder="Share what is driving the decision, the kind of business you may pursue, and what support would help you move forward."></textarea></div>
+
+          <div class="section-title">Investment and consent</div>
+          <div class="field full"><label for="tuition-acknowledgement">Tuition readiness *</label><select id="tuition-acknowledgement" name="tuition_acknowledgement" required><option value="">Select one</option><option>I understand the tuition and can fund the $10,000 upfront option</option><option>I understand the tuition and can fund the $12,000 payment plan</option><option>I understand the tuition but need to discuss timing on the fit call</option></select><span class="help">The payment plan requires a $5,000 non-refundable deposit and seven monthly payments of $1,000.</span></div>
+          <div class="field full consents">
+            <div class="check"><input id="contact-consent" name="contact_consent" type="checkbox" value="yes" required /><label for="contact-consent">I agree that Owners &amp; Operators may contact me about this application and the 2027 Cohort. *</label></div>
+            <div class="check"><input id="terms-accepted" name="terms_accepted" type="checkbox" value="yes" required /><label for="terms-accepted">I have reviewed and accept the application terms. *</label></div>
+            <div><button id="open-terms" class="terms-button" type="button">View application terms</button></div>
+          </div>
         </div>
-        <button type="button" class="modal-close" id="terms-close" aria-label="Close terms">×</button>
-      </div>
-      <p>By applying for or participating in Owners &amp; Operators, you agree to help maintain a serious, respectful, and confidential learning environment for acquisition entrepreneurs, operators, investors, and advisors.</p>
-      <ol class="terms-list">
-        <li><strong>Respectful participation:</strong> engage professionally, avoid harassment or discrimination, and contribute in good faith.</li>
-        <li><strong>Confidentiality:</strong> do not share private member discussions, deal details, documents, or personal information outside the community without permission.</li>
-        <li><strong>No professional advice:</strong> community content is educational and informational only. Members are responsible for their own legal, financial, tax, investment, and operational decisions.</li>
-        <li><strong>No spam or solicitation:</strong> do not use the community for unsolicited promotions, recruiting, fundraising, or sales activity unless expressly permitted by the organizers.</li>
-        <li><strong>Member responsibility:</strong> information you provide should be accurate, and you are responsible for your conduct, posts, and interactions.</li>
-        <li><strong>Moderation:</strong> Owners &amp; Operators may review applications, moderate discussions, remove content, or revoke access to protect the quality and safety of the room.</li>
-        <li><strong>Materials:</strong> community materials are for member use only and may not be copied, resold, or publicly distributed without permission.</li>
-        <li><strong>Updates:</strong> these terms may be updated as the community evolves; continued participation means you accept the current terms.</li>
-      </ol>
-      <button type="button" class="btn btn-primary" id="terms-accept">I understand</button>
-    </div>
+        <div class="submit-row"><button id="submit-button" class="btn" type="submit">Submit Application</button><span class="help">Submitting does not guarantee admission or reserve a seat.</span></div>
+        <div id="form-status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <aside class="side" aria-label="Application details">
+      <div class="side-card accent"><h2>Before you apply</h2><ul><li>You want to buy and run your first cash-flowing business.</li><li>You can commit 5–8 hours a week, rising to 10–15 under LOI.</li><li>You are building the capital and advisor team needed to close.</li><li>You want direct feedback and peer accountability.</li></ul></div>
+      <div class="side-card"><h3>Program investment</h3><strong class="price">$10,000 upfront</strong><p>Or a $12,000 payment plan: $5,000 deposit plus seven monthly payments of $1,000.</p><p class="small">Legal, accounting, diligence, lender, deposit, and other transaction costs are separate.</p></div>
+      <div class="side-card"><h3>What happens next</h3><ol><li>We review your application.</li><li>Qualified applicants receive an invitation to a short fit call.</li><li>Accepted members complete enrollment and pre-work before January 13.</li></ol></div>
+    </aside>
   </div>
-  <script>
-    (function () {
-      const TELEGRAM_GROUP_URL = 'https://t.me/+tTeE6U4WdIIyMjIx';
-      const form = document.getElementById('apply-form');
-      const status = document.getElementById('form-status');
-      const termsModal = document.getElementById('terms-modal');
-      const termsOpen = document.getElementById('terms-open');
-      const termsClose = document.getElementById('terms-close');
-      const termsAccept = document.getElementById('terms-accept');
-      const termsCheckbox = document.getElementById('terms-accepted');
-      const pageLoadTime = Date.now();
-      let submitted = false;
+</main>
+<footer class="footer"><div class="container footer-inner"><p>OandO Lab is an educational program. OandO is not acting as your broker, investment banker, lender, financial advisor, CPA, or attorney. No acquisition is guaranteed.</p><div>© 2026 Owners &amp; Operators</div></div></footer>
 
-      function openTerms() {
-        termsModal.classList.add('is-open');
-        termsModal.setAttribute('aria-hidden', 'false');
-        termsClose.focus();
-      }
+<dialog id="terms-dialog" aria-labelledby="terms-title"><div class="dialog-head"><h2 id="terms-title">Application terms</h2><button id="close-terms" class="dialog-close" type="button" aria-label="Close terms">×</button></div><div class="dialog-body"><h3>Application review</h3><p>Submitting an application does not guarantee admission or reserve a seat. OandO may accept or decline an application based on program fit and capacity.</p><h3>Program scope</h3><p>OandO Lab provides education, feedback, peer learning, introductions, and general acquisition support. You remain responsible for your search, financing, advisors, diligence, negotiations, and final decisions.</p><h3>Financial and professional advice</h3><p>OandO is not acting as your broker, investment banker, lender, financial advisor, CPA, or attorney. Program material is educational. Consult qualified professionals before making an offer, signing an agreement, or completing a transaction.</p><h3>Risks and results</h3><p>Business acquisitions carry risk, including loss of invested money. Admission does not guarantee that you will sign an LOI, secure financing, or complete an acquisition.</p><h3>Privacy and contact</h3><p>Application information is used to review fit, contact you about the cohort, and operate the admission process. Do not submit bank-account numbers, passwords, tax identifiers, or other account credentials.</p></div></dialog>
 
-      function closeTerms() {
-        termsModal.classList.remove('is-open');
-        termsModal.setAttribute('aria-hidden', 'true');
-        termsOpen.focus();
-      }
+<script>
+(function(){
+  const form=document.getElementById('apply-form');
+  const status=document.getElementById('form-status');
+  const submit=document.getElementById('submit-button');
+  const terms=document.getElementById('terms-dialog');
+  const openedAt=Date.now();
+  let submitted=false;
+  document.getElementById('open-terms').addEventListener('click',()=>terms.showModal());
+  document.getElementById('close-terms').addEventListener('click',()=>terms.close());
+  terms.addEventListener('click',(event)=>{if(event.target===terms)terms.close();});
 
-      termsOpen.addEventListener('click', openTerms);
-      termsClose.addEventListener('click', closeTerms);
-      termsAccept.addEventListener('click', function () {
-        termsCheckbox.checked = true;
-        closeTerms();
-      });
-      termsModal.addEventListener('click', function (event) {
-        if (event.target === termsModal) closeTerms();
-      });
-      document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && termsModal.classList.contains('is-open')) closeTerms();
-      });
-
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-
-        if (submitted) return;
-
-        if (!form.reportValidity()) return;
-
-        if (!form.querySelector('input[name="business_interests"]:checked')) {
-          status.textContent = 'Please select at least one business interest.';
-          status.className = 'status error';
-          return;
-        }
-
-        const elapsed = (Date.now() - pageLoadTime) / 1000;
-        if (elapsed < 3) {
-          status.textContent = 'Please take a moment to complete the application.';
-          status.className = 'status error';
-          return;
-        }
-
-        const honeypot = form.querySelector('input[name="website"]');
-        if (honeypot && honeypot.value) return;
-
-        const data = new FormData(form);
-        const body = {};
-        for (const [key, value] of data.entries()) {
-          if (key === 'website') continue;
-          if (!body[key]) {
-            body[key] = value;
-          } else {
-            if (!Array.isArray(body[key])) body[key] = [body[key]];
-            body[key].push(value);
-          }
-        }
-
-        body.submitted_at = new Date().toISOString();
-        body.referrer = document.referrer || window.location.href;
-        body.terms_version = '2026-06-01';
-
-        status.textContent = 'Submitting your application...';
-        status.className = 'status';
-        submitted = true;
-
-        try {
-          const apiUrl = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
-            ? '/apply'
-            : '/api/apply';
-
-          const res = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-          });
-          const result = await res.json();
-
-          if (!res.ok || result.ok === false) throw new Error(result.error || 'Submission failed');
-
-          form.reset();
-          status.textContent = 'Application submitted successfully. Redirecting you to the Telegram group...';
-          status.className = 'status ok';
-          setTimeout(function () {
-            window.location.href = result.redirect_url || TELEGRAM_GROUP_URL;
-          }, 1200);
-        } catch (err) {
-          status.textContent = 'There was a problem submitting your application. Please try again.';
-          status.className = 'status error';
-          submitted = false;
-        }
-      });
-    })();
-  </script>
+  form.addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    if(submitted)return;
+    if((Date.now()-openedAt)/1000<3){status.textContent='Please take a moment to review your application.';status.className='status error';return;}
+    const honeypot=form.querySelector('[name="website"]');
+    if(honeypot&&honeypot.value)return;
+    const data=new FormData(form);
+    const body={};
+    for(const [key,value] of data.entries()){
+      if(key==='website')continue;
+      if(body[key]===undefined){body[key]=value;}else{if(!Array.isArray(body[key]))body[key]=[body[key]];body[key].push(value);}
+    }
+    body.cohort = '2027 Cohort';
+    body.terms_version = '2027-cohort-v1';
+    body.referrer = document.referrer || window.location.href;
+    body.started_at = new Date(openedAt).toISOString();
+    submitted=true;submit.disabled=true;status.textContent='Submitting your application…';status.className='status';
+    try{
+      const response=await fetch('/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const result=await response.json();
+      if(!response.ok||!result.ok)throw new Error(result.error||'Submission failed');
+      form.reset();
+      status.textContent='Application submitted. We will review it and contact qualified applicants about a fit call.';
+      status.className='status ok';
+    }catch(error){submitted=false;submit.disabled=false;status.textContent='We could not submit your application. Please try again.';status.className='status error';}
+  });
+})();
+</script>
 </body>
 </html>

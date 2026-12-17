@@ -1,65 +1,93 @@
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwifdYGDjuYDjoZFxKMGSY8L0MMU-18KBT6tzL7ZvUgYtn4HxlbBVQAMAGiWvV0aYGe/exec';
-const TELEGRAM_GROUP_URL = 'https://t.me/+tTeE6U4WdIIyMjIx';
+const MAX_BODY_BYTES = 20_000;
+const MAX_FIELD_LENGTH = 2_500;
 
 export const config = { runtime: 'edge' };
 
+function json(payload, status) {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
+}
+
+function cleanValue(value) {
+  if (Array.isArray(value)) {
+    return value.slice(0, 20).map((item) => String(item).trim().slice(0, 240));
+  }
+  return String(value ?? '').trim().slice(0, MAX_FIELD_LENGTH);
+}
+
 export default async function handler(req) {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, {
-      status: 200,
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
-      },
-    });
+  if (req.method !== 'POST') {
+    return json({ ok: false, error: 'Method not allowed' }, 405);
   }
 
-  if (req.method !== 'POST') {
-    return new Response(
-      JSON.stringify({ ok: false, error: 'Method not allowed' }),
-      { status: 405, headers: { 'Content-Type': 'application/json' } }
-    );
+  const contentType = req.headers.get('Content-Type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return json({ ok: false, error: 'Content-Type must be application/json' }, 415);
+  }
+
+  const declaredLength = Number(req.headers.get('Content-Length') || 0);
+  if (declaredLength > MAX_BODY_BYTES) {
+    return json({ ok: false, error: 'Request is too large' }, 413);
   }
 
   try {
-    const body = await req.json();
-
-    const required = ['name', 'email', 'track', 'stage', 'state', 'business_interests', 'intent', 'contact_consent', 'terms_accepted'];
-    const missing = required.filter((field) => !body[field]);
-    if (missing.length) {
-      return new Response(
-        JSON.stringify({ ok: false, error: 'Missing required fields', missing }),
-        { status: 400, headers: { 'Content-Type': 'application/json' } }
-      );
+    const raw = await req.text();
+    if (!raw || new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
+      return json({ ok: false, error: 'Request is empty or too large' }, 413);
     }
 
+    const incoming = JSON.parse(raw);
+    const allowedFields = [
+      'name', 'email', 'phone', 'location', 'background', 'track', 'cohort',
+      'stage', 'capital_readiness', 'funding_sources', 'business_interests',
+      'time_commitment', 'target_timing', 'intent', 'tuition_acknowledgement',
+      'contact_consent', 'terms_accepted', 'terms_version', 'referrer', 'started_at'
+    ];
+    const body = Object.fromEntries(
+      allowedFields.map((field) => [field, cleanValue(incoming[field])])
+    );
+
+    const required = [
+      'name', 'email', 'location', 'stage', 'capital_readiness',
+      'time_commitment', 'intent', 'tuition_acknowledgement'
+    ];
+    if (required.some((field) => !body[field])) {
+      return json({ ok: false, error: 'Missing required fields' }, 400);
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) || body.email.length > 160) {
+      return json({ ok: false, error: 'Enter a valid email address' }, 400);
+    }
+    if (body.contact_consent !== 'yes' || body.terms_accepted !== 'yes') {
+      return json({ ok: false, error: 'Consent and terms acceptance are required' }, 400);
+    }
+    if (body.cohort !== '2027 Cohort' || body.terms_version !== '2027-cohort-v1') {
+      return json({ ok: false, error: 'Invalid cohort application' }, 400);
+    }
+    if (/https?:\/\/|www\./i.test(body.intent)) {
+      return json({ ok: false, error: 'Links are not accepted in the application response' }, 400);
+    }
+
+    body.submitted_at = new Date().toISOString();
     const response = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
+      redirect: 'follow',
     });
 
-    let storageResult = {};
-    try {
-      storageResult = await response.json();
-    } catch (_) {}
-
-    if (!response.ok || storageResult.ok === false) {
-      return new Response(
-        JSON.stringify({ ok: false, error: 'Submission storage failed' }),
-        { status: 502, headers: { 'Content-Type': 'application/json' } }
-      );
+    if (!response.ok) {
+      return json({ ok: false, error: 'Application storage is unavailable' }, 502);
     }
 
-    return new Response(
-      JSON.stringify({ ok: true, message: 'Application submitted successfully', redirect_url: TELEGRAM_GROUP_URL }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
-    );
-  } catch (err) {
-    return new Response(
-      JSON.stringify({ ok: false, error: 'Submission failed' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
+    return json({ ok: true, message: 'Application submitted successfully' }, 200);
+  } catch (error) {
+    return json({ ok: false, error: 'Submission failed' }, 500);
   }
 }

@@ -6,6 +6,19 @@
       "dest": "/api/apply"
     },
     {
+      "src": "/beyondafrica/?$",
+      "dest": "/beyondafrica.html"
+    },
+    {
+      "src": "/apply/?$",
+      "methods": ["GET"],
+      "dest": "/apply.html"
+    },
+    {
+      "src": "/guide/?$",
+      "dest": "/guide.html"
+    },
+    {
       "handle": "filesystem"
     },
     {
