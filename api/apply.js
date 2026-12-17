@@ -67,8 +67,8 @@ export default async function handler(req) {
     if (body.contact_consent !== 'yes' || body.terms_accepted !== 'yes') {
       return json({ ok: false, error: 'Consent and terms acceptance are required' }, 400);
     }
-    if (body.cohort !== '2027 Cohort' || body.terms_version !== '2027-cohort-v1') {
-      return json({ ok: false, error: 'Invalid cohort application' }, 400);
+    if (body.cohort !== '2027 Founding Fellowship' || body.terms_version !== '2027-fellowship-v1') {
+      return json({ ok: false, error: 'Invalid Fellowship application' }, 400);
     }
     if (/https?:\/\/|www\./i.test(body.intent)) {
       return json({ ok: false, error: 'Links are not accepted in the application response' }, 400);

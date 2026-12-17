@@ -15,6 +15,10 @@
       "dest": "/beyondafrica.html"
     },
     {
+      "src": "/fellowship/?$",
+      "dest": "/fellowship.html"
+    },
+    {
       "src": "/apply/?$",
       "methods": ["GET"],
       "dest": "/apply.html"
