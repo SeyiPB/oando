@@ -175,6 +175,7 @@ class Cohort2027ConversionTests(unittest.TestCase):
         for phrase in [
             "body.state = body.location",
             "downstream.ok",
+            "downstream.status === 'success'",
             "neutralizeForSheet",
         ]:
             self.assertIn(phrase, self.api)

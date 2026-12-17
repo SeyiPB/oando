@@ -105,7 +105,8 @@ export default async function handler(req) {
     } catch (error) {
       return json({ ok: false, error: 'Application storage returned an invalid response' }, 502);
     }
-    if (!downstream.ok) {
+    const stored = downstream.ok === true || downstream.status === 'success';
+    if (!stored) {
       return json({ ok: false, error: 'Application could not be stored' }, 502);
     }
 
