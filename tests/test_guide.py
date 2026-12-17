@@ -6,8 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "guide.html"
 VERCEL = ROOT / "vercel.json"
-FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfpG0LCZ3akEzleIUrN8ADQ3CidkGfBx0oAV-GQDVPinCKzrw/viewform?embedded=true"
-DOWNLOAD_URL = "https://drive.google.com/file/d/1CnOFxUTh_9zGO1TGg8utoyul6pcU-n8H/view?usp=sharing"
+API = ROOT / "api" / "guide-access.js"
+GSCRIPT = ROOT / "google-apps-script" / "Code.gs"
+DOWNLOAD_URL = "https://drive.google.com/uc?export=download&id=1CnOFxUTh_9zGO1TGg8utoyul6pcU-n8H"
 
 
 class Collector(HTMLParser):
@@ -16,12 +17,18 @@ class Collector(HTMLParser):
         self.iframes = []
         self.meta = []
         self.links = []
+        self.forms = []
+        self.inputs = []
         self.text = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == "iframe":
             self.iframes.append(values)
+        elif tag == "form":
+            self.forms.append(values)
+        elif tag in {"input", "select", "textarea"}:
+            self.inputs.append(values)
         elif tag == "meta":
             self.meta.append(values)
         elif tag == "link":
@@ -39,17 +46,26 @@ class EvergreenGuideLandingPageTests(unittest.TestCase):
         cls.parser.feed(cls.html)
         cls.visible_text = " ".join(cls.parser.text)
 
-    def test_reuses_the_existing_google_form(self):
-        self.assertEqual(len(self.parser.iframes), 1)
-        frame = self.parser.iframes[0]
-        self.assertEqual(frame["src"], FORM_URL)
-        self.assertEqual(frame["id"], "acquisition-form")
-        self.assertTrue(frame.get("title"))
+    def test_uses_a_first_party_guide_access_form(self):
+        self.assertEqual(self.parser.iframes, [])
+        self.assertEqual(len(self.parser.forms), 1)
+        self.assertEqual(self.parser.forms[0]["id"], "guide-access-form")
+        names = {item.get("name") for item in self.parser.inputs}
+        for required in {"name", "email", "role", "acquisition_stage", "primary_interest", "contact_consent", "started_at", "website"}:
+            self.assertIn(required, names)
+        self.assertIn("fetch('/guide-access'", self.html)
 
     def test_download_redirect_opens_the_existing_ebook(self):
-        self.assertIn(DOWNLOAD_URL, self.html)
-        self.assertIn("window.location.assign(DOWNLOAD_URL)", self.html)
-        self.assertIn("initialFormLoadComplete = false", self.html)
+        self.assertIn("window.location.assign(result.redirect_url)", self.html)
+        api = API.read_text(encoding="utf-8")
+        self.assertIn(DOWNLOAD_URL, api)
+        self.assertIn("submission_type: 'guide_access'", api)
+
+    def test_apps_script_routes_guide_leads_to_their_own_sheet(self):
+        script = GSCRIPT.read_text(encoding="utf-8")
+        self.assertIn("guide_leads", script)
+        self.assertIn("submission_type", script)
+        self.assertIn("LockService.getScriptLock()", script)
 
     def test_page_is_evergreen_and_contains_no_event_details(self):
         self.assertNotIn("BeyondAfrica", self.visible_text)
@@ -71,6 +87,9 @@ class EvergreenGuideLandingPageTests(unittest.TestCase):
         config = json.loads(VERCEL.read_text(encoding="utf-8"))
         route = next(item for item in config["routes"] if item.get("src") == "/guide/?$")
         self.assertEqual(route["dest"], "/guide.html")
+        post_route = next(item for item in config["routes"] if item.get("src") == "/guide-access")
+        self.assertEqual(post_route["methods"], ["POST"])
+        self.assertEqual(post_route["dest"], "/api/guide-access")
 
 
 if __name__ == "__main__":

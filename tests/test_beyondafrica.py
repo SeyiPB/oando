@@ -1,5 +1,4 @@
 import json
-import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -7,8 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "beyondafrica.html"
 VERCEL = ROOT / "vercel.json"
-FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfpG0LCZ3akEzleIUrN8ADQ3CidkGfBx0oAV-GQDVPinCKzrw/viewform?embedded=true"
-DOWNLOAD_URL = "https://drive.google.com/file/d/1CnOFxUTh_9zGO1TGg8utoyul6pcU-n8H/view?usp=sharing"
+
 
 
 class Collector(HTMLParser):
@@ -17,12 +15,15 @@ class Collector(HTMLParser):
         self.iframes = []
         self.meta = []
         self.links = []
+        self.forms = []
         self.text = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == "iframe":
             self.iframes.append(values)
+        elif tag == "form":
+            self.forms.append(values)
         elif tag == "meta":
             self.meta.append(values)
         elif tag == "link":
@@ -40,18 +41,16 @@ class BeyondAfricaLandingPageTests(unittest.TestCase):
         cls.parser.feed(cls.html)
         cls.visible_text = " ".join(cls.parser.text)
 
-    def test_google_form_is_embedded_with_accessible_title(self):
-        self.assertEqual(len(self.parser.iframes), 1)
-        frame = self.parser.iframes[0]
-        self.assertEqual(frame["src"], FORM_URL)
-        self.assertEqual(frame["id"], "acquisition-form")
-        self.assertTrue(frame.get("title"))
+    def test_guide_form_uses_the_first_party_download_flow(self):
+        self.assertEqual(self.parser.iframes, [])
+        self.assertEqual(len(self.parser.forms), 1)
+        self.assertEqual(self.parser.forms[0]["id"], "guide-access-form")
+        self.assertIn('value="beyondafrica-page"', self.html)
+        self.assertIn("fetch('/guide-access'", self.html)
 
-    def test_download_redirect_is_bound_to_second_iframe_load(self):
-        self.assertIn(DOWNLOAD_URL, self.html)
-        self.assertRegex(self.html, r"initialFormLoadComplete\s*=\s*false")
-        self.assertRegex(self.html, r"formFrame\.addEventListener\(['\"]load['\"]")
-        self.assertIn("window.location.assign(DOWNLOAD_URL)", self.html)
+    def test_successful_submission_redirects_to_backend_download_url(self):
+        self.assertIn("window.location.assign(result.redirect_url)", self.html)
+        self.assertIn("Success. Your download is starting", self.html)
 
     def test_page_is_tailored_to_beyondafrica_audience(self):
         for phrase in [
@@ -78,8 +77,8 @@ class BeyondAfricaLandingPageTests(unittest.TestCase):
         routes = config["routes"]
         self.assertEqual(routes[0]["src"], "/apply")
         self.assertEqual(routes[0]["dest"], "/api/apply")
-        self.assertEqual(routes[1]["src"], "/beyondafrica/?$")
-        self.assertEqual(routes[1]["dest"], "/beyondafrica.html")
+        beyondafrica = next(route for route in routes if route.get("src") == "/beyondafrica/?$")
+        self.assertEqual(beyondafrica["dest"], "/beyondafrica.html")
 
     def test_no_custom_form_reimplements_google_field_ids(self):
         self.assertNotIn("entry.", self.html)

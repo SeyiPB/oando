@@ -6,6 +6,11 @@
       "dest": "/api/apply"
     },
     {
+      "src": "/guide-access",
+      "methods": ["POST"],
+      "dest": "/api/guide-access"
+    },
+    {
       "src": "/beyondafrica/?$",
       "dest": "/beyondafrica.html"
     },
