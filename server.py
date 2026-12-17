@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = ROOT.parent / "oando-private-data"
-CSV_PATH = DATA_DIR / "cohort-2027-applications.csv"
+CSV_PATH = DATA_DIR / "membership-2027-applications.csv"
 FIELDS = [
     "submitted_at", "name", "email", "phone", "location", "background",
     "track", "cohort", "stage", "capital_readiness", "funding_sources",
@@ -17,11 +17,16 @@ FIELDS = [
     "terms_version", "referrer", "started_at",
 ]
 REQUIRED = [
-    "name", "email", "location", "stage", "capital_readiness",
-    "time_commitment", "intent", "tuition_acknowledgement",
+    "name", "email", "location", "background", "stage", "capital_readiness",
+    "time_commitment", "intent",
 ]
 MAX_BODY_BYTES = 20_000
 WRITE_LOCK = threading.Lock()
+
+
+def safe_csv_value(value):
+    text = str(value).strip()
+    return "'" + text if text.startswith(("=", "+", "-", "@")) else text
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -61,7 +66,7 @@ class Handler(SimpleHTTPRequestHandler):
             value = payload.get(field, "")
             if isinstance(value, list):
                 value = "; ".join(str(item).strip() for item in value[:20])
-            row[field] = str(value).strip()
+            row[field] = safe_csv_value(value)
         row["submitted_at"] = datetime.now(timezone.utc).isoformat()
 
         if any(not row[field] for field in REQUIRED):
@@ -70,8 +75,8 @@ class Handler(SimpleHTTPRequestHandler):
         if row["contact_consent"] != "yes" or row["terms_accepted"] != "yes":
             self.send_json(400, {"ok": False, "error": "Consent and terms acceptance are required"})
             return
-        if row["cohort"] != "2027 Cohort" or row["terms_version"] != "2027-cohort-v1":
-            self.send_json(400, {"ok": False, "error": "Invalid cohort application"})
+        if row["cohort"] != "OandO Buyer Membership — Founding Class of 2027" or row["terms_version"] != "2027-membership-v1":
+            self.send_json(400, {"ok": False, "error": "Invalid membership application"})
             return
 
         DATA_DIR.mkdir(parents=True, exist_ok=True)

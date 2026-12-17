@@ -22,6 +22,14 @@ function cleanValue(value) {
   return String(value ?? '').trim().slice(0, MAX_FIELD_LENGTH);
 }
 
+function neutralizeForSheet(value) {
+  if (Array.isArray(value)) {
+    return value.map(neutralizeForSheet);
+  }
+  const text = String(value ?? '');
+  return /^[=+\-@]/.test(text) ? `'${text}` : text;
+}
+
 export default async function handler(req) {
   if (req.method !== 'POST') {
     return json({ ok: false, error: 'Method not allowed' }, 405);
@@ -45,7 +53,7 @@ export default async function handler(req) {
 
     const incoming = JSON.parse(raw);
     const allowedFields = [
-      'name', 'email', 'phone', 'location', 'background', 'track', 'cohort',
+      'name', 'email', 'phone', 'location', 'state', 'background', 'track', 'cohort',
       'stage', 'capital_readiness', 'funding_sources', 'business_interests',
       'time_commitment', 'target_timing', 'intent', 'tuition_acknowledgement',
       'contact_consent', 'terms_accepted', 'terms_version', 'referrer', 'started_at'
@@ -55,8 +63,8 @@ export default async function handler(req) {
     );
 
     const required = [
-      'name', 'email', 'location', 'stage', 'capital_readiness',
-      'time_commitment', 'intent', 'tuition_acknowledgement'
+      'name', 'email', 'location', 'background', 'stage', 'capital_readiness',
+      'time_commitment', 'intent'
     ];
     if (required.some((field) => !body[field])) {
       return json({ ok: false, error: 'Missing required fields' }, 400);
@@ -67,23 +75,38 @@ export default async function handler(req) {
     if (body.contact_consent !== 'yes' || body.terms_accepted !== 'yes') {
       return json({ ok: false, error: 'Consent and terms acceptance are required' }, 400);
     }
-    if (body.cohort !== '2027 Founding Fellowship' || body.terms_version !== '2027-fellowship-v1') {
-      return json({ ok: false, error: 'Invalid Fellowship application' }, 400);
+    if (body.cohort !== 'OandO Buyer Membership — Founding Class of 2027' || body.terms_version !== '2027-membership-v1') {
+      return json({ ok: false, error: 'Invalid membership application' }, 400);
     }
     if (/https?:\/\/|www\./i.test(body.intent)) {
       return json({ ok: false, error: 'Links are not accepted in the application response' }, 400);
     }
 
+    body.state = body.location;
+    body.business_interests = body.business_interests || body.intent;
+    body.submission_type = 'cohort_application';
     body.submitted_at = new Date().toISOString();
+    const storageBody = Object.fromEntries(
+      Object.entries(body).map(([key, value]) => [key, neutralizeForSheet(value)])
+    );
     const response = await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify(storageBody),
       redirect: 'follow',
     });
 
     if (!response.ok) {
       return json({ ok: false, error: 'Application storage is unavailable' }, 502);
+    }
+    let downstream;
+    try {
+      downstream = await response.json();
+    } catch (error) {
+      return json({ ok: false, error: 'Application storage returned an invalid response' }, 502);
+    }
+    if (!downstream.ok) {
+      return json({ ok: false, error: 'Application could not be stored' }, 502);
     }
 
     return json({ ok: true, message: 'Application submitted successfully' }, 200);

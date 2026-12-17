@@ -15,8 +15,15 @@
       "dest": "/beyondafrica.html"
     },
     {
+      "src": "/membership/?$",
+      "dest": "/membership.html"
+    },
+    {
       "src": "/fellowship/?$",
-      "dest": "/fellowship.html"
+      "status": 308,
+      "headers": {
+        "Location": "/membership"
+      }
     },
     {
       "src": "/apply/?$",

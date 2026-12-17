@@ -68,7 +68,11 @@ function appendLocked(sheetName, headers, row) {
 }
 
 function clean(value) {
-  return String(value || '').trim();
+  return neutralizeFormula(String(value || '').trim());
+}
+
+function neutralizeFormula(value) {
+  return /^[=+\-@]/.test(value) ? "'" + value : value;
 }
 
 function jsonResponse(payload) {
