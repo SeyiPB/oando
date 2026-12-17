@@ -16,6 +16,7 @@ class Collector(HTMLParser):
         self.inputs = []
         self.selects = []
         self.textareas = []
+        self.images = []
         self.ids = []
         self.text = []
 
@@ -31,6 +32,8 @@ class Collector(HTMLParser):
             self.selects.append(values)
         elif tag == "textarea":
             self.textareas.append(values)
+        elif tag == "img":
+            self.images.append(values)
 
     def handle_data(self, data):
         self.text.append(data)
@@ -70,6 +73,19 @@ class Cohort2027ConversionTests(unittest.TestCase):
         ]
         self.assertGreaterEqual(len(apply_links), 4)
         self.assertIn("Apply for the 2027 Cohort", self.home_text)
+
+    def test_premium_visual_system_uses_local_people_photos_and_icons(self):
+        self.assertGreaterEqual(len(self.home_parser.images), 3)
+        for image in self.home_parser.images:
+            self.assertTrue(image.get("src", "").startswith("/assets/"))
+            self.assertTrue(image.get("alt", "").strip())
+        self.assertGreaterEqual(self.home.count("<use href=\"#icon-"), 9)
+        for filename in [
+            "cohort-working-session.jpg",
+            "deal-review-team.jpg",
+            "operator-workshop.jpg",
+        ]:
+            self.assertTrue((ROOT / "assets" / filename).is_file())
 
     def test_homepage_qualifies_the_offer_without_guarantees(self):
         text = " ".join(self.home_text.lower().split())
