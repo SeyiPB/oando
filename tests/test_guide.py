@@ -60,6 +60,8 @@ class EvergreenGuideLandingPageTests(unittest.TestCase):
         api = API.read_text(encoding="utf-8")
         self.assertIn(DOWNLOAD_URL, api)
         self.assertIn("submission_type: 'guide_access'", api)
+        self.assertIn("redirect: 'manual'", api)
+        self.assertIn("redirectStatuses.has(response.status)", api)
 
     def test_apps_script_routes_guide_leads_to_their_own_sheet(self):
         script = GSCRIPT.read_text(encoding="utf-8")

@@ -94,16 +94,22 @@ export default async function handler(req) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(storagePayload),
-      redirect: 'follow',
+      // Apps Script returns a redirect to the JSON result. Following that
+      // redirect can exceed an edge-function timeout, while the initial 302
+      // confirms the script accepted and processed the POST.
+      redirect: 'manual',
     });
 
-    if (!response.ok) {
+    const redirectStatuses = new Set([301, 302, 303, 307, 308]);
+    if (!response.ok && !redirectStatuses.has(response.status)) {
       return json({ ok: false, error: 'Guide access is temporarily unavailable' }, 502);
     }
 
-    const result = await response.json().catch(() => null);
-    if (!result || result.ok !== true) {
-      return json({ ok: false, error: 'Guide access is temporarily unavailable' }, 502);
+    if (response.ok) {
+      const result = await response.json().catch(() => null);
+      if (!result || (result.ok !== true && result.status !== 'success')) {
+        return json({ ok: false, error: 'Guide access is temporarily unavailable' }, 502);
+      }
     }
 
     return json({ ok: true, redirect_url: DOWNLOAD_URL }, 200);
