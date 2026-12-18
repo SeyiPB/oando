@@ -99,6 +99,7 @@ class MembershipSiteTests(unittest.TestCase):
         photos = [item for item in self.membership.images if item.get("src") == "/assets/david-owoyemi.jpg"]
         self.assertEqual(len(photos), 1)
         self.assertIn("David Owoyemi", photos[0].get("alt", ""))
+        self.assertIn("David Owoyemi · Lead Facilitator", self.membership_text)
 
     def test_membership_page_repeats_application_ctas_and_disclaimer(self):
         apply_links = [item for item in self.membership.links if item.get("href") == "/apply"]
