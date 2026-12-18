@@ -101,6 +101,15 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertIn("David Owoyemi", photos[0].get("alt", ""))
         self.assertIn("David Owoyemi · Lead Facilitator", self.membership_text)
 
+    def test_membership_page_shows_confirmed_transaction_experience(self):
+        for phrase in [
+            "4 closed acquisitions",
+            "Nearly $10M across transactions",
+            "60+ employees across portfolio companies",
+        ]:
+            self.assertIn(phrase, self.membership_text)
+        self.assertNotIn("Maryland", self.membership_text)
+
     def test_membership_page_repeats_application_ctas_and_disclaimer(self):
         apply_links = [item for item in self.membership.links if item.get("href") == "/apply"]
         self.assertGreaterEqual(len(apply_links), 4)
