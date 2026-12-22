@@ -30,6 +30,9 @@
     dialog{width:min(680px,calc(100% - 30px));max-height:82vh;padding:0;border:0;border-radius:7px;box-shadow:0 30px 90px rgba(0,0,0,.28)}dialog::backdrop{background:rgba(10,20,28,.65)}.dialog-head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;color:var(--navy);font-size:24px;font-weight:400}.dialog-close{border:0;background:var(--panel);width:35px;height:35px;border-radius:50%;cursor:pointer}.dialog-body{padding:22px;max-height:65vh;overflow:auto}.dialog-body h3{margin:20px 0 7px;color:var(--navy);font-size:17px}.dialog-body h3:first-child{margin-top:0}.dialog-body p{color:var(--muted);font-size:14px;line-height:1.6}
     @media(max-width:830px){.layout{grid-template-columns:1fr}.side{position:static}.side-card.accent{order:-1}}@media(max-width:600px){.container{width:min(100% - 26px,var(--max))}.intro{padding-top:42px}.field-grid,.checkbox-grid{grid-template-columns:1fr}.full,.section-title{grid-column:auto}.form-body,.form-head{padding:21px}.submit-row,.footer-inner{align-items:flex-start;flex-direction:column}.btn{width:100%}.back{font-size:0}.back:after{content:"Back";font-size:13px}}:focus-visible{outline:3px solid rgba(217,164,65,.7);outline-offset:3px}
   </style>
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
 <header class="topbar"><div class="container nav"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Owners &amp; Operators</a><a class="back" href="/membership">Back to Membership Overview</a></div></header>
@@ -138,6 +141,7 @@
     }catch(error){submitted=false;submit.disabled=false;status.textContent='We could not submit your application. Please try again.';status.className='status error';return;}
     form.reset();
     try{sessionStorage.setItem(submittedKey,'yes');}catch(error){}
+    if(window.oandoTrack)window.oandoTrack('apply_submit');
     revealConfirmation();
   });
 })();

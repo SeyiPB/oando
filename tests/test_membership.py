@@ -12,6 +12,7 @@ AVAILABILITY_CONFIG = ROOT / "assets" / "membership-config.js"
 FACILITATOR_PHOTO = ROOT / "assets" / "david-owoyemi.jpg"
 ROBOTS = ROOT / "robots.txt"
 SITEMAP = ROOT / "sitemap.xml"
+ANALYTICS = ROOT / "assets" / "analytics.js"
 
 
 class PageParser(HTMLParser):
@@ -140,7 +141,11 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertIn("confirmation.focus()", html)
         self.assertIn("sessionStorage.setItem(submittedKey,'yes')", html)
         self.assertIn("sessionStorage.getItem(submittedKey)==='yes'", html)
-        self.assertIn("catch(error){}\n    revealConfirmation();", html)
+        stored = html.index("sessionStorage.setItem(submittedKey,'yes')")
+        tracked = html.index("window.oandoTrack('apply_submit')", stored)
+        revealed = html.index("revealConfirmation();", tracked)
+        self.assertLess(stored, tracked)
+        self.assertLess(tracked, revealed)
 
     def test_membership_offers_a_soft_guide_path(self):
         self.assertIn("Not ready to apply?", self.membership_text)
@@ -167,6 +172,22 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertIn("Sitemap: https://www.oando.cc/sitemap.xml", robots)
         for route in ["/", "/membership", "/apply", "/guide", "/beyondafrica"]:
             self.assertIn(f"<loc>https://www.oando.cc{route}</loc>", sitemap)
+
+    def test_vercel_web_analytics_is_installed_on_every_page(self):
+        for filename in ["index.html", "membership.html", "apply.html", "guide.html", "beyondafrica.html"]:
+            html = (ROOT / filename).read_text(encoding="utf-8")
+            self.assertIn('/_vercel/insights/script.js', html)
+            self.assertIn('/assets/analytics.js', html)
+
+    def test_conversion_events_are_wired(self):
+        analytics = ANALYTICS.read_text(encoding="utf-8")
+        apply_html = APPLY.read_text(encoding="utf-8")
+        guide_html = (ROOT / "guide.html").read_text(encoding="utf-8")
+        for event_name in ["calendar_click", "membership_cta_click"]:
+            self.assertIn(event_name, analytics)
+        self.assertIn("apply_submit", apply_html)
+        self.assertIn("guide_submit", guide_html)
+        self.assertIn("primary_interest: payload.primary_interest", guide_html)
 
     def test_vercel_has_a_membership_route_and_legacy_fellowship_fallback(self):
         config = json.loads(VERCEL.read_text(encoding="utf-8"))

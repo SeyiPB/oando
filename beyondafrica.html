@@ -483,6 +483,9 @@
       .btn { transition: none; }
     }
   </style>
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -670,6 +673,7 @@
           }
           status.className = 'form-status ok';
           status.textContent = 'Success. Your download is starting…';
+          if (window.oandoTrack) window.oandoTrack('guide_submit', { primary_interest: payload.primary_interest });
           window.location.assign(result.redirect_url);
         } catch (error) {
           status.className = 'form-status error';

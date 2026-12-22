@@ -487,6 +487,9 @@
       .btn { transition: none; }
     }
   </style>
+  <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/assets/analytics.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -697,6 +700,7 @@
         downloadAgain.href = result.redirect_url;
         downloadAgain.target = '_blank';
         downloadAgain.rel = 'noopener';
+        if (window.oandoTrack) window.oandoTrack('guide_submit', { primary_interest: payload.primary_interest });
         if (payload.primary_interest === 'Joining the OandO Buyer Membership') {
           nextStep.textContent = 'Apply for the 2027 Membership';
           nextStep.href = '/apply';
