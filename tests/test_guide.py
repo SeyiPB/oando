@@ -55,8 +55,13 @@ class EvergreenGuideLandingPageTests(unittest.TestCase):
             self.assertIn(required, names)
         self.assertIn("fetch('/guide-access'", self.html)
 
-    def test_download_redirect_opens_the_existing_ebook(self):
-        self.assertIn("window.location.assign(result.redirect_url)", self.html)
+    def test_download_opens_without_losing_the_membership_handoff(self):
+        self.assertIn("window.open('about:blank', 'oando-guide-download')", self.html)
+        self.assertIn("downloadWindow.opener = null", self.html)
+        self.assertIn("return;", self.html)
+        self.assertIn("guide-confirmation", self.html)
+        self.assertIn("Apply for the 2027 Membership", self.html)
+        self.assertIn("primary_interest === 'Joining the OandO Buyer Membership'", self.html)
         api = API.read_text(encoding="utf-8")
         self.assertIn(DOWNLOAD_URL, api)
         self.assertIn("submission_type: 'guide_access'", api)
@@ -84,6 +89,19 @@ class EvergreenGuideLandingPageTests(unittest.TestCase):
         self.assertNotIn("BeyondAfrica", meta_description[0]["content"])
         og_url = [item for item in self.parser.meta if item.get("property") == "og:url"]
         self.assertEqual(og_url[0]["content"], "https://www.oando.cc/guide")
+
+    def test_membership_links_use_the_sales_page_and_show_2027_context(self):
+        self.assertNotIn('href="/apply.html">Membership', self.html)
+        self.assertNotIn('href="/apply.html">Explore membership', self.html)
+        self.assertIn('href="/membership">Membership', self.html)
+        self.assertIn('href="/membership">Explore membership', self.html)
+        self.assertIn("Founding Class of 2027", self.visible_text)
+        self.assertIn("Wednesday, January 13, 2027", self.visible_text)
+        self.assertIn("Capped at 15 founding members", self.visible_text)
+
+    def test_guide_uses_local_fallback_image(self):
+        self.assertNotIn("images.pexels.com", self.html)
+        self.assertIn("https://www.oando.cc/assets/cohort-working-session.jpg", self.html)
 
     def test_vercel_has_an_extensionless_guide_route(self):
         config = json.loads(VERCEL.read_text(encoding="utf-8"))

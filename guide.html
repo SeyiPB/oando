@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://www.oando.cc/guide" />
   <meta property="og:title" content="Free Guide: How to Buy a U.S. Business" />
   <meta property="og:description" content="A practical acquisition guide for aspiring business buyers — from defining your search to diligence and closing." />
-  <meta property="og:image" content="https://images.pexels.com/photos/7693107/pexels-photo-7693107.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" />
+  <meta property="og:image" content="https://www.oando.cc/assets/cohort-working-session.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free Guide: How to Buy a U.S. Business" />
   <meta name="twitter:description" content="A practical acquisition guide for aspiring business buyers." />
-  <meta name="twitter:image" content="https://images.pexels.com/photos/7693107/pexels-photo-7693107.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" />
+  <meta name="twitter:image" content="https://www.oando.cc/assets/cohort-working-session.jpg" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -404,6 +404,10 @@
     .form-status { min-height: 21px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .form-status.error { color: #a32626; }
     .form-status.ok { color: var(--green-dark); }
+    .guide-confirmation { padding: 28px; border: 1px solid var(--line); background: var(--mint); }
+    .guide-confirmation h3 { margin: 0 0 10px; color: var(--navy); font-size: 25px; }
+    .guide-confirmation p { margin: 0 0 18px; color: var(--muted); line-height: 1.55; }
+    .guide-confirmation .actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
     .privacy-note {
       padding: 16px 24px 20px;
@@ -518,7 +522,7 @@
 
         <div class="book-stage" aria-label="How to Buy a U.S. Business guide preview">
           <div class="photo-frame">
-            <img src="https://images.pexels.com/photos/7693107/pexels-photo-7693107.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="A diverse group of professionals reviewing a business strategy together" />
+            <img src="/assets/cohort-working-session.jpg" alt="Professionals reviewing financial charts during a working session" />
           </div>
           <div class="book-card">
             <div>
@@ -607,6 +611,11 @@
             <button class="form-submit" type="submit">Get the free guide</button>
             <p class="form-status" id="guide-form-status" role="status" aria-live="polite"></p>
           </form>
+          <div class="guide-confirmation" id="guide-confirmation" tabindex="-1" hidden>
+            <h3>Your guide is ready.</h3>
+            <p id="guide-confirmation-message">The download opened in a new tab. Continue with the OandO Buyer Membership when you are ready to move from learning into a guided acquisition search.</p>
+            <div class="actions"><a class="btn btn-primary" id="guide-next-step" href="/membership">Explore the 2027 Membership</a><a class="btn btn-secondary" id="guide-download-again" href="#">Download the guide again</a></div>
+          </div>
           <div class="privacy-note">By submitting the form, you consent to Owners &amp; Operators using your information to provide the guide and follow up about relevant acquisition resources. Your information is not sold. This material is educational and is not legal, tax, investment, or financial advice.</div>
         </div>
       </div>
@@ -618,7 +627,8 @@
           <div class="eyebrow">Your acquisition journey</div>
           <h2>Move from interest to an informed search.</h2>
           <p>Owners &amp; Operators helps aspiring buyers think clearly about acquisition criteria, deal evaluation, financing, diligence, and the transition into ownership.</p>
-          <a class="btn btn-primary" href="/apply.html">Explore membership <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="/membership">Explore membership <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="event-context">Founding Class of 2027 · Starts Wednesday, January 13, 2027 · Capped at 15 founding members · Application and membership conversation required.</p>
         </div>
         <div class="event-facts" aria-label="Owners and Operators resources">
           <div class="event-fact"><strong>Define your search</strong><span>Industry, geography, size, role, and risk profile</span></div>
@@ -634,7 +644,7 @@
       <div>© 2026 Owners &amp; Operators. All rights reserved.</div>
       <div class="footer-links">
         <a href="/">Community</a>
-        <a href="/apply.html">Membership</a>
+        <a href="/membership">Membership</a>
         <a href="#get-the-guide">Free guide</a>
       </div>
     </div>
@@ -645,6 +655,10 @@
       const form = document.getElementById('guide-access-form');
       const status = document.getElementById('guide-form-status');
       const submit = form.querySelector('button[type="submit"]');
+      const confirmation = document.getElementById('guide-confirmation');
+      const nextStep = document.getElementById('guide-next-step');
+      const downloadAgain = document.getElementById('guide-download-again');
+      const confirmationMessage = document.getElementById('guide-confirmation-message');
       form.elements.started_at.value = new Date().toISOString();
 
       form.addEventListener('submit', async function (event) {
@@ -657,24 +671,45 @@
         submit.disabled = true;
         submit.textContent = 'Preparing your guide…';
         const payload = Object.fromEntries(new FormData(form).entries());
+        const downloadWindow = window.open('about:blank', 'oando-guide-download');
+        if (downloadWindow) {
+          try { downloadWindow.opener = null; } catch (error) {}
+        }
+        let result;
         try {
           const response = await fetch('/guide-access', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-          const result = await response.json();
+          result = await response.json();
           if (!response.ok || !result.ok || !result.redirect_url) {
             throw new Error(result.error || 'Unable to provide the guide right now.');
           }
-          status.className = 'form-status ok';
-          status.textContent = 'Success. Your download is starting…';
-          window.location.assign(result.redirect_url);
         } catch (error) {
+          if (downloadWindow) { try { downloadWindow.close(); } catch (closeError) {} }
           status.className = 'form-status error';
           status.textContent = error.message || 'Unable to provide the guide right now.';
           submit.disabled = false;
           submit.textContent = 'Get the free guide';
+          return;
+        }
+        downloadAgain.href = result.redirect_url;
+        downloadAgain.target = '_blank';
+        downloadAgain.rel = 'noopener';
+        if (payload.primary_interest === 'Joining the OandO Buyer Membership') {
+          nextStep.textContent = 'Apply for the 2027 Membership';
+          nextStep.href = '/apply';
+        }
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.focus();
+        confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        try {
+          if (!downloadWindow) throw new Error('Download tab blocked');
+          downloadWindow.location.replace(result.redirect_url);
+        } catch (error) {
+          confirmationMessage.textContent = 'Your browser blocked or closed the download tab. Use “Download the guide again” below, then continue with the OandO Buyer Membership when you are ready.';
         }
       });
     })();

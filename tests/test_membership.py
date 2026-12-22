@@ -8,7 +8,10 @@ HOME = ROOT / "index.html"
 MEMBERSHIP = ROOT / "membership.html"
 APPLY = ROOT / "apply.html"
 VERCEL = ROOT / "vercel.json"
+AVAILABILITY_CONFIG = ROOT / "assets" / "membership-config.js"
 FACILITATOR_PHOTO = ROOT / "assets" / "david-owoyemi.jpg"
+ROBOTS = ROOT / "robots.txt"
+SITEMAP = ROOT / "sitemap.xml"
 
 
 class PageParser(HTMLParser):
@@ -67,6 +70,7 @@ class MembershipSiteTests(unittest.TestCase):
         hrefs = [item.get("href") for item in self.home.links]
         self.assertIn("/guide", hrefs)
         self.assertIn("/membership", hrefs)
+        self.assertIn("/guide", [item.get("href") for item in self.home.links if item.get("class") == "nav-free-guide"])
         self.assertNotIn("Apply for the 2027 Cohort", self.home_text)
 
     def test_homepage_is_concise(self):
@@ -114,7 +118,7 @@ class MembershipSiteTests(unittest.TestCase):
         apply_links = [item for item in self.membership.links if item.get("href") == "/apply"]
         self.assertGreaterEqual(len(apply_links), 4)
         self.assertIn("No acquisition is guaranteed", self.membership_text)
-        self.assertIn("educational program", self.membership_text)
+        self.assertIn("educational material and membership support", self.membership_text)
 
     def test_application_is_visibly_named_for_the_membership(self):
         self.assertIn("2027 Membership application", self.apply_text)
@@ -122,6 +126,47 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertIn("Back to Membership Overview", self.apply_text)
         hrefs = [item.get("href") for item in self.apply.links]
         self.assertIn("/membership", hrefs)
+        self.assertEqual(self.apply.title, "Apply | OandO Buyer Membership — Founding Class of 2027")
+        self.assertNotIn("OandO Lab", self.apply_text)
+        self.assertIn("summary_large_image", APPLY.read_text(encoding="utf-8"))
+        self.assertIn("/assets/operator-workshop.jpg", APPLY.read_text(encoding="utf-8"))
+
+    def test_application_has_persistent_scheduling_confirmation(self):
+        html = APPLY.read_text(encoding="utf-8")
+        self.assertIn('id="application-confirmation"', html)
+        self.assertIn("Schedule your 30-minute membership conversation", self.apply_text)
+        self.assertIn('id="copy-scheduling-link"', html)
+        self.assertIn("confirmation.hidden=false", html)
+        self.assertIn("confirmation.focus()", html)
+        self.assertIn("sessionStorage.setItem(submittedKey,'yes')", html)
+        self.assertIn("sessionStorage.getItem(submittedKey)==='yes'", html)
+        self.assertIn("catch(error){}\n    revealConfirmation();", html)
+
+    def test_membership_offers_a_soft_guide_path(self):
+        self.assertIn("Not ready to apply?", self.membership_text)
+        self.assertIn("Get the free guide: How to Buy a U.S. Business", self.membership_text)
+        self.assertIn("/guide", [item.get("href") for item in self.membership.links])
+        self.assertNotIn("OandO Lab", self.membership_text)
+
+    def test_availability_badges_wait_for_real_inputs(self):
+        config = AVAILABILITY_CONFIG.read_text(encoding="utf-8")
+        self.assertIn("applicationDeadline: null", config)
+        self.assertIn("seatsRemaining: null", config)
+        self.assertIn("Number.isInteger(config.seatsRemaining)", config)
+        self.assertIn("data-availability-badge hidden", MEMBERSHIP.read_text(encoding="utf-8"))
+        self.assertIn("data-availability-badge hidden", APPLY.read_text(encoding="utf-8"))
+
+    def test_testimonial_slot_is_hidden_until_quotes_are_approved(self):
+        html = MEMBERSHIP.read_text(encoding="utf-8")
+        self.assertIn('id="testimonials" hidden', html)
+        self.assertEqual(html.count("data-testimonial-card>"), 3)
+
+    def test_robots_and_sitemap_cover_public_routes(self):
+        robots = ROBOTS.read_text(encoding="utf-8")
+        sitemap = SITEMAP.read_text(encoding="utf-8")
+        self.assertIn("Sitemap: https://www.oando.cc/sitemap.xml", robots)
+        for route in ["/", "/membership", "/apply", "/guide", "/beyondafrica"]:
+            self.assertIn(f"<loc>https://www.oando.cc{route}</loc>", sitemap)
 
     def test_vercel_has_a_membership_route_and_legacy_fellowship_fallback(self):
         config = json.loads(VERCEL.read_text(encoding="utf-8"))

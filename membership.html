@@ -32,6 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;1,400&amp;display=swap" rel="stylesheet" />
+  <script src="/assets/membership-config.js" defer></script>
   <style>
     :root{--bg:#f5f7f5;--surface:#fff;--panel:#eaf1ed;--ink:#101923;--navy:#12212f;--muted:#53616d;--line:#d6dfd9;--green:#0f7a62;--green-dark:#095745;--mint:#dcefe8;--gold:#d9a441;--max:1180px;--shadow:0 20px 54px rgba(18,33,47,.09)}
     *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);background:var(--bg);font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased} a{color:inherit;text-decoration:none}.container{width:min(var(--max),calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(214,223,217,.9);background:rgba(245,247,245,.94);backdrop-filter:blur(16px)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:600;letter-spacing:-.025em}.brand-mark{width:19px;height:19px;background:linear-gradient(135deg,var(--green),#22a181);clip-path:polygon(0 0,100% 0,100% 70%,70% 70%,70% 100%,0 100%)}.nav-links{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:13px}.nav-links a:hover{color:var(--green-dark)}.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 19px;border:1px solid transparent;border-radius:6px;font-size:14px;font-weight:600;transition:.18s ease}.btn:hover{transform:translateY(-1px)}.btn-primary{color:#fff;background:var(--green)}.btn-primary:hover{background:var(--green-dark)}.btn-secondary{color:var(--navy);border-color:#b9c7bf;background:rgba(255,255,255,.65)}
@@ -70,6 +71,7 @@
         <p class="hero-copy">A 12-month working membership for first-time buyers. Learn the acquisition process, apply it to real opportunities, and bring your work to an active buyer and a serious peer group.</p>
         <div class="actions"><a class="btn btn-primary" href="/apply">Apply for the 2027 Membership</a><a class="btn btn-secondary" href="#program">See How It Works</a></div>
         <div class="microcopy">Application required · 15 paid seats · Membership starts January 13, 2027</div>
+        <div class="microcopy" data-availability-badge hidden></div>
       </div>
       <div class="hero-visual">
         <figure class="hero-photo">
@@ -132,7 +134,7 @@
     <article class="step"><span>01 · Apply</span><h3>Share your context</h3><p>Tell us about your background, capital readiness, acquisition stage, and the business you may want to buy.</p></article>
     <article class="step"><span>02 · Membership conversation</span><h3>Talk through readiness</h3><p>A 30-minute conversation to discuss your goals and what the program expects. We will tell you directly if the fit is wrong.</p></article>
     <article class="step"><span>03 · Enroll</span><h3>Reserve your seat</h3><p>Complete enrollment, then prepare your buy-box worksheet and personal financial statement before kickoff.</p></article>
-  </div><div class="actions"><a class="btn btn-primary" href="/apply">Apply for the 2027 Membership</a></div></div></section>
+  </div><div class="actions"><a class="btn btn-primary" href="/apply">Apply for the 2027 Membership</a><a class="btn btn-secondary" href="/guide">Not ready to apply? Get the free guide: How to Buy a U.S. Business</a></div></div></section>
 
   <section class="calendar" id="faq"><div class="container"><div class="section-head"><div class="kicker">Frequently Asked Questions</div><h2>Know what you are applying for.</h2></div><div class="faq">
     <details><summary>Do I need a target business?</summary><p>No. Defining what to buy is part of Q1. If you already have an opportunity, bring it.</p></details>
@@ -143,8 +145,10 @@
     <details><summary>Is an acquisition guaranteed?</summary><p>No acquisition is guaranteed. Results depend on your capital, effort, decisions, advisors, and market conditions.</p></details>
   </div></div></section>
 
+  <section id="testimonials" hidden aria-label="Member testimonials"><div class="container"><div class="grid-3" data-testimonial-cards><article class="card" data-testimonial-card></article><article class="card" data-testimonial-card></article><article class="card" data-testimonial-card></article></div></div></section>
+
   <section class="cta"><div class="container cta-inner"><div><div class="kicker" style="color:#7ed9bc">Applications Open</div><h2>Apply for one of 15 seats in the 2027 Membership.</h2><p>The membership begins Wednesday, January 13, 2027. The application helps us assess whether the timing, workload, and investment fit your acquisition goals.</p></div><a class="btn btn-primary" href="/apply">Start Your Application</a></div></section>
 </main>
-<footer class="footer"><div class="container footer-inner"><div class="disclaimer">OandO Lab is an educational program. OandO is not acting as your broker, investment banker, lender, financial advisor, CPA, or attorney. Consult qualified professionals before making an offer, signing an agreement, or closing a transaction.</div><div>© 2026 Owners &amp; Operators</div></div></footer>
+<footer class="footer"><div class="container footer-inner"><div class="disclaimer">Owners &amp; Operators provides educational material and membership support. OandO is not acting as your broker, investment banker, lender, financial advisor, CPA, or attorney. Consult qualified professionals before making an offer, signing an agreement, or closing a transaction.</div><div>© 2026 Owners &amp; Operators</div></div></footer>
 </body>
 </html>
