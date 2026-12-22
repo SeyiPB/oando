@@ -75,7 +75,7 @@ export default async function handler(req) {
     if (body.contact_consent !== 'yes' || body.terms_accepted !== 'yes') {
       return json({ ok: false, error: 'Consent and terms acceptance are required' }, 400);
     }
-    if (body.cohort !== 'OandO Buyer Membership — Founding Class of 2027' || body.terms_version !== '2027-membership-v2') {
+    if (body.cohort !== 'OandO Buyer Membership — Founding Class of 2027' || body.terms_version !== '2027-membership-v3') {
       return json({ ok: false, error: 'Invalid membership application' }, 400);
     }
     if (/https?:\/\/|www\./i.test(body.intent)) {

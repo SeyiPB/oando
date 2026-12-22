@@ -75,7 +75,7 @@ class Handler(SimpleHTTPRequestHandler):
         if row["contact_consent"] != "yes" or row["terms_accepted"] != "yes":
             self.send_json(400, {"ok": False, "error": "Consent and terms acceptance are required"})
             return
-        if row["cohort"] != "OandO Buyer Membership — Founding Class of 2027" or row["terms_version"] != "2027-membership-v2":
+        if row["cohort"] != "OandO Buyer Membership — Founding Class of 2027" or row["terms_version"] != "2027-membership-v3":
             self.send_json(400, {"ok": False, "error": "Invalid membership application"})
             return
 

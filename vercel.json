@@ -11,10 +11,6 @@
       "dest": "/api/guide-access"
     },
     {
-      "src": "/beyondafrica/?$",
-      "dest": "/beyondafrica.html"
-    },
-    {
       "src": "/membership/?$",
       "dest": "/membership.html"
     },
@@ -24,6 +20,11 @@
       "headers": {
         "Location": "/membership"
       }
+    },
+    {
+      "src": "/apply/thank-you/?$",
+      "methods": ["GET"],
+      "dest": "/apply-thank-you.html"
     },
     {
       "src": "/apply/?$",

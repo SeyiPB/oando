@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "index.html"
 MEMBERSHIP = ROOT / "membership.html"
 APPLY = ROOT / "apply.html"
+THANK_YOU = ROOT / "apply-thank-you.html"
 API = ROOT / "api" / "apply.js"
 SERVER = ROOT / "server.py"
 APPS_SCRIPT = ROOT / "google-apps-script" / "Code.gs"
@@ -115,11 +116,11 @@ class Cohort2027ConversionTests(unittest.TestCase):
         for phrase in [
             "2027 Membership application",
             "$10,000 upfront",
-            "$1,000 monthly for 12 months",
+            "$12,000 payment plan",
             "5–8 hours a week",
-            "Application submitted",
         ]:
             self.assertIn(phrase, self.apply_text)
+        self.assertIn("Application submitted", THANK_YOU.read_text(encoding="utf-8"))
 
     def test_application_collects_readiness_and_required_consents(self):
         controls = self.apply_parser.inputs + self.apply_parser.selects + self.apply_parser.textareas
@@ -152,12 +153,13 @@ class Cohort2027ConversionTests(unittest.TestCase):
         self.assertIn("Array.isArray(body[key])", self.apply)
         self.assertIn("body.referrer", self.apply)
         self.assertIn("body.cohort = 'OandO Buyer Membership — Founding Class of 2027'", self.apply)
-        self.assertIn("body.terms_version = '2027-membership-v2'", self.apply)
+        self.assertIn("body.terms_version = '2027-membership-v3'", self.apply)
         self.assertIn("value=\"OandO Buyer Membership — Founding Class of 2027\"", self.apply)
         self.assertIn("body.cohort !== 'OandO Buyer Membership — Founding Class of 2027'", self.api)
-        self.assertIn("body.terms_version !== '2027-membership-v2'", self.api)
-        self.assertIn("https://calendar.app.google/xSq2QupS3bH6f2ah8", self.apply)
-        self.assertIn("30-minute membership conversation", self.apply)
+        self.assertIn("body.terms_version !== '2027-membership-v3'", self.api)
+        thank_you = THANK_YOU.read_text(encoding="utf-8")
+        self.assertIn("https://calendar.app.google/xSq2QupS3bH6f2ah8", thank_you)
+        self.assertIn("30-minute membership conversation", thank_you)
 
     def test_api_rejects_bad_payloads_and_checks_apps_script_result(self):
         for phrase in [
@@ -180,7 +182,7 @@ class Cohort2027ConversionTests(unittest.TestCase):
         ]:
             self.assertIn(phrase, self.api)
         self.assertIn("OandO Buyer Membership — Founding Class of 2027", self.server)
-        self.assertIn("2027-membership-v2", self.server)
+        self.assertIn("2027-membership-v3", self.server)
         self.assertNotIn('"tuition_acknowledgement",\n]', self.server)
         self.assertIn("neutralizeFormula", self.apps_script)
 

@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HOME = ROOT / "index.html"
 MEMBERSHIP = ROOT / "membership.html"
 APPLY = ROOT / "apply.html"
+THANK_YOU = ROOT / "apply-thank-you.html"
 VERCEL = ROOT / "vercel.json"
 AVAILABILITY_CONFIG = ROOT / "assets" / "membership-config.js"
 FACILITATOR_PHOTO = ROOT / "assets" / "david-owoyemi.jpg"
@@ -87,7 +88,7 @@ class MembershipSiteTests(unittest.TestCase):
             "15 founding members",
             "5–8 hours a week",
             "$10,000",
-            "$1,000/month",
+            "$12,000",
             "Two members-only sessions",
             "Monthly 1:1",
             "Slack or WhatsApp",
@@ -132,20 +133,15 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertIn("summary_large_image", APPLY.read_text(encoding="utf-8"))
         self.assertIn("/assets/operator-workshop.jpg", APPLY.read_text(encoding="utf-8"))
 
-    def test_application_has_persistent_scheduling_confirmation(self):
+    def test_application_routes_to_persistent_thank_you_page(self):
         html = APPLY.read_text(encoding="utf-8")
-        self.assertIn('id="application-confirmation"', html)
-        self.assertIn("Schedule your 30-minute membership conversation", self.apply_text)
-        self.assertIn('id="copy-scheduling-link"', html)
-        self.assertIn("confirmation.hidden=false", html)
-        self.assertIn("confirmation.focus()", html)
-        self.assertIn("sessionStorage.setItem(submittedKey,'yes')", html)
-        self.assertIn("sessionStorage.getItem(submittedKey)==='yes'", html)
-        stored = html.index("sessionStorage.setItem(submittedKey,'yes')")
-        tracked = html.index("window.oandoTrack('apply_submit')", stored)
-        revealed = html.index("revealConfirmation();", tracked)
-        self.assertLess(stored, tracked)
-        self.assertLess(tracked, revealed)
+        thank_you, thank_you_text = parse(THANK_YOU)
+        self.assertIn("window.location.assign('/apply/thank-you')", html)
+        self.assertIn("Application submitted", thank_you_text)
+        self.assertIn("Schedule your 30-minute membership conversation", thank_you_text)
+        self.assertIn('id="copy-scheduling-link"', THANK_YOU.read_text(encoding="utf-8"))
+        hrefs = [item.get("href") for item in thank_you.links]
+        self.assertIn("https://calendar.app.google/xSq2QupS3bH6f2ah8", hrefs)
 
     def test_membership_offers_a_soft_guide_path(self):
         self.assertIn("Not ready to apply?", self.membership_text)
@@ -156,16 +152,19 @@ class MembershipSiteTests(unittest.TestCase):
     def test_updated_payment_and_refund_faqs_are_consistent(self):
         for phrase in [
             "$10,000 upfront",
-            "$1,000 per month for 12 months",
-            "refund requests are available only within the first 30 days",
-            "Monthly payments are non-refundable",
+            "$12,000 total",
+            "$5,000 non-refundable deposit",
+            "seven monthly payments of $1,000",
+            "All tuition payments are non-refundable",
+            "U.S. buyers only",
+            "not affiliated with the SBA or any lender",
         ]:
             self.assertIn(phrase, self.membership_text)
-        self.assertNotIn("$5,000 non-refundable deposit", self.membership_text)
-        self.assertNotIn("seven monthly payments", self.membership_text)
+        self.assertNotIn("first 30 days", self.membership_text)
+        self.assertNotIn("$1,000/month", self.membership_text)
 
     def test_contact_and_icons_are_present_on_every_page(self):
-        pages = ["index.html", "membership.html", "apply.html", "guide.html", "beyondafrica.html"]
+        pages = ["index.html", "membership.html", "apply.html", "apply-thank-you.html", "guide.html"]
         for filename in pages:
             html = (ROOT / filename).read_text(encoding="utf-8")
             self.assertIn('href="mailto:advisory@oando.cc"', html)
@@ -184,20 +183,22 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertIn("data-availability-badge hidden", MEMBERSHIP.read_text(encoding="utf-8"))
         self.assertIn("data-availability-badge hidden", APPLY.read_text(encoding="utf-8"))
 
-    def test_testimonial_slot_is_hidden_until_quotes_are_approved(self):
+    def test_testimonial_slot_is_removed(self):
         html = MEMBERSHIP.read_text(encoding="utf-8")
-        self.assertIn('id="testimonials" hidden', html)
-        self.assertEqual(html.count("data-testimonial-card>"), 3)
+        self.assertNotIn('id="testimonials"', html)
+        self.assertNotIn("data-testimonial-card", html)
 
     def test_robots_and_sitemap_cover_public_routes(self):
         robots = ROBOTS.read_text(encoding="utf-8")
         sitemap = SITEMAP.read_text(encoding="utf-8")
         self.assertIn("Sitemap: https://www.oando.cc/sitemap.xml", robots)
-        for route in ["/", "/membership", "/apply", "/guide", "/beyondafrica"]:
+        for route in ["/", "/membership", "/apply", "/guide"]:
             self.assertIn(f"<loc>https://www.oando.cc{route}</loc>", sitemap)
+        self.assertNotIn("/beyondafrica", sitemap)
+        self.assertNotIn("/apply/thank-you", sitemap)
 
     def test_vercel_web_analytics_is_installed_on_every_page(self):
-        for filename in ["index.html", "membership.html", "apply.html", "guide.html", "beyondafrica.html"]:
+        for filename in ["index.html", "membership.html", "apply.html", "apply-thank-you.html", "guide.html"]:
             html = (ROOT / filename).read_text(encoding="utf-8")
             self.assertIn('/_vercel/insights/script.js', html)
             self.assertIn('/assets/analytics.js', html)
@@ -211,6 +212,15 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertIn("apply_submit", apply_html)
         self.assertIn("guide_submit", guide_html)
         self.assertIn("primary_interest: payload.primary_interest", guide_html)
+
+    def test_beyondafrica_is_removed(self):
+        self.assertFalse((ROOT / "beyondafrica.html").exists())
+        config = json.loads(VERCEL.read_text(encoding="utf-8"))
+        self.assertFalse(any(item.get("src") == "/beyondafrica/?$" for item in config["routes"]))
+
+    def test_home_nav_restores_start_here(self):
+        nav_links = [(item.get("href"), item.get("class")) for item in self.home.links]
+        self.assertIn(("#start", "nav-start-here"), nav_links)
 
     def test_vercel_has_a_membership_route_and_legacy_fellowship_fallback(self):
         config = json.loads(VERCEL.read_text(encoding="utf-8"))
