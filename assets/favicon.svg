@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Owners and Operators mark">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f7a62"/>
+      <stop offset="1" stop-color="#22a181"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#12212f"/>
+  <path d="M120 112h272v192h-80v96H120z" fill="url(#brand)"/>
+  <path d="M200 192h112v112H200z" fill="#12212f"/>
+</svg>

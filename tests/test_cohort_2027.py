@@ -115,7 +115,7 @@ class Cohort2027ConversionTests(unittest.TestCase):
         for phrase in [
             "2027 Membership application",
             "$10,000 upfront",
-            "$12,000 payment plan",
+            "$1,000 monthly for 12 months",
             "5–8 hours a week",
             "Application submitted",
         ]:
@@ -152,10 +152,10 @@ class Cohort2027ConversionTests(unittest.TestCase):
         self.assertIn("Array.isArray(body[key])", self.apply)
         self.assertIn("body.referrer", self.apply)
         self.assertIn("body.cohort = 'OandO Buyer Membership — Founding Class of 2027'", self.apply)
-        self.assertIn("body.terms_version = '2027-membership-v1'", self.apply)
+        self.assertIn("body.terms_version = '2027-membership-v2'", self.apply)
         self.assertIn("value=\"OandO Buyer Membership — Founding Class of 2027\"", self.apply)
         self.assertIn("body.cohort !== 'OandO Buyer Membership — Founding Class of 2027'", self.api)
-        self.assertIn("body.terms_version !== '2027-membership-v1'", self.api)
+        self.assertIn("body.terms_version !== '2027-membership-v2'", self.api)
         self.assertIn("https://calendar.app.google/xSq2QupS3bH6f2ah8", self.apply)
         self.assertIn("30-minute membership conversation", self.apply)
 
@@ -180,7 +180,7 @@ class Cohort2027ConversionTests(unittest.TestCase):
         ]:
             self.assertIn(phrase, self.api)
         self.assertIn("OandO Buyer Membership — Founding Class of 2027", self.server)
-        self.assertIn("2027-membership-v1", self.server)
+        self.assertIn("2027-membership-v2", self.server)
         self.assertNotIn('"tuition_acknowledgement",\n]', self.server)
         self.assertIn("neutralizeFormula", self.apps_script)
 

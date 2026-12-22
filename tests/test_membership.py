@@ -87,7 +87,7 @@ class MembershipSiteTests(unittest.TestCase):
             "15 founding members",
             "5–8 hours a week",
             "$10,000",
-            "$12,000",
+            "$1,000/month",
             "Two members-only sessions",
             "Monthly 1:1",
             "Slack or WhatsApp",
@@ -152,6 +152,29 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertIn("Get the free guide: How to Buy a U.S. Business", self.membership_text)
         self.assertIn("/guide", [item.get("href") for item in self.membership.links])
         self.assertNotIn("OandO Lab", self.membership_text)
+
+    def test_updated_payment_and_refund_faqs_are_consistent(self):
+        for phrase in [
+            "$10,000 upfront",
+            "$1,000 per month for 12 months",
+            "refund requests are available only within the first 30 days",
+            "Monthly payments are non-refundable",
+        ]:
+            self.assertIn(phrase, self.membership_text)
+        self.assertNotIn("$5,000 non-refundable deposit", self.membership_text)
+        self.assertNotIn("seven monthly payments", self.membership_text)
+
+    def test_contact_and_icons_are_present_on_every_page(self):
+        pages = ["index.html", "membership.html", "apply.html", "guide.html", "beyondafrica.html"]
+        for filename in pages:
+            html = (ROOT / filename).read_text(encoding="utf-8")
+            self.assertIn('href="mailto:advisory@oando.cc"', html)
+            self.assertIn('href="/favicon.ico"', html)
+            self.assertIn('href="/assets/favicon.svg"', html)
+            self.assertIn('href="/assets/apple-touch-icon.png"', html)
+        for asset in [ROOT / "favicon.ico", ROOT / "assets" / "favicon.svg", ROOT / "assets" / "apple-touch-icon.png"]:
+            self.assertTrue(asset.exists())
+            self.assertGreater(asset.stat().st_size, 100)
 
     def test_availability_badges_wait_for_real_inputs(self):
         config = AVAILABILITY_CONFIG.read_text(encoding="utf-8")
