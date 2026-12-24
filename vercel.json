@@ -23,12 +23,12 @@
     },
     {
       "src": "/apply/thank-you/?$",
-      "methods": ["GET"],
+      "methods": ["GET", "HEAD"],
       "dest": "/apply-thank-you.html"
     },
     {
       "src": "/apply/?$",
-      "methods": ["GET"],
+      "methods": ["GET", "HEAD"],
       "dest": "/apply.html"
     },
     {

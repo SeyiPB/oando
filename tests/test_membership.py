@@ -230,6 +230,13 @@ class MembershipSiteTests(unittest.TestCase):
         self.assertEqual(legacy["status"], 308)
         self.assertEqual(legacy["headers"]["Location"], "/membership")
 
+    def test_application_pages_accept_head_requests(self):
+        config = json.loads(VERCEL.read_text(encoding="utf-8"))
+        for source in ["/apply/?$", "/apply/thank-you/?$"]:
+            route = next(item for item in config["routes"] if item.get("src") == source)
+            self.assertIn("GET", route["methods"])
+            self.assertIn("HEAD", route["methods"])
+
 
 if __name__ == "__main__":
     unittest.main()
