@@ -11,11 +11,18 @@
       "dest": "/api/guide-access"
     },
     {
+      "src": "/",
+      "methods": ["GET", "HEAD"],
+      "dest": "/index.html"
+    },
+    {
       "src": "/membership/?$",
+      "methods": ["GET", "HEAD"],
       "dest": "/membership.html"
     },
     {
       "src": "/fellowship/?$",
+      "methods": ["GET", "HEAD"],
       "status": 308,
       "headers": {
         "Location": "/membership"
@@ -33,6 +40,7 @@
     },
     {
       "src": "/guide/?$",
+      "methods": ["GET", "HEAD"],
       "dest": "/guide.html"
     },
     {
